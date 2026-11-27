@@ -154,12 +154,19 @@ disables all other enabled themes."
     (mapcar #'disable-theme custom-enabled-themes)
     (load-theme name t)))
 
-(use-package base16-theme
+(use-package doom-themes
   :ensure t
+  :custom
+  (doom-themes-enable-bold t)
+  (doom-themes-enable-italic t)
   :config
-  (load-theme 'base16-default-dark t))
+  (doom-themes-org-config))
 
-(neshtea/switch-theme 'base16-gruvbox-dark-hard)
+(neshtea/switch-theme 'doom-gruvbox)
+
+(use-package doom-modeline
+  :ensure t
+  :init (doom-modeline-mode 1))
 
 (use-package vertico
   :init (vertico-mode)
@@ -233,29 +240,9 @@ disables all other enabled themes."
   (eglot-events-buffer-size 0) ;; Disable event logging for performance
   (eglot-sync-connect nil) ;; Don't block on LSP connection
   :config
-  (setq eglot-code-action-indications '(eldoc-hint))
   (setq eglot-connect-timeout 120)
-  ;; https://whatsapp.github.io/erlang-language-platform/docs/get-started/editors/emacs/
-  (add-to-list 'eglot-server-programs '(erlang-mode . ("elp" "server")))
   (add-to-list 'eglot-server-programs
-               '((elixir-mode heex-mode elixir-ts-mode) . ("elixir-ls")))
-  (setq-default eglot-workspace-configuration
-                ;; Run `elp config` to see that options can be used here
-                ;; Use `eglot-show-workspace-configuration` to see what is sent
-                '(:elp (:highlightDynamic (:enable t)
-                                          :typesOnHover (:enable t)))
-
-                eglot-semantic-token-modifiers
-                '("bound" "exported_function" "exported_type" "deprecated_function" "type_dynamic"))
-
-  ;; Bare eglot makes the refresh a no-op. Provide our own version for
-  ;; when Eqwalizer gets its results.
-  (cl-defmethod eglot-handle-request
-    (server (_method (eql workspace/semanticTokens/refresh)) &rest args)
-    "Handle workspace/semanticTokens/refresh by refreshing font-lock."
-    (dolist (buffer (eglot--managed-buffers server))
-      (eglot--when-live-buffer buffer
-        (eglot--widening (font-lock-flush))))))
+               '((elixir-mode heex-mode elixir-ts-mode) . ("elixir-ls"))))
 
 (use-package reformatter)
 
@@ -264,9 +251,9 @@ disables all other enabled themes."
   :args '("-"))
 
 (use-package nix-mode
-  :mode "\\.nix\\'"
+  :mode "\\.nix\\'")
   ;:hook (nix-mode . nix-format-on-save)
-  )
+  
 
 (reformatter-define prettier-format
   :program "npx"
@@ -320,6 +307,10 @@ the separator."
   :config
   (autoload 'enable-paredit-mode "paredit" "Turn on pseudo-structural editing of Lisp code." t)
   (mapcar #'neshtea/hook-lispy-modes neshtea/lispy-modes))
+
+(use-package geiser
+  :hook (scheme-mode . geiser-mode))
+(use-package geiser-guile)
 
 (use-package docker
   :bind ("C-c d" . docker))
@@ -391,7 +382,20 @@ the separator."
                     '(org-agenda-skip-entry-if 'scheduled 'deadline 'todo '("WAITING")))))))))
   (setq org-plantuml-exec-mode 'plantuml
         org-plantuml-executable-path (expand-file-name "~/.nix-profile/bin/plantuml"))
-  (org-babel-do-load-languages 'org-babel-load-languages '((plantuml . t))))
+  (org-babel-do-load-languages 'org-babel-load-languages '((plantuml . t)))
+  ;; Keep certain blocks fixed width.
+  (dolist (face '(org-table
+                  org-block
+                  org-block-begin-line
+                  org-block-end-line
+                  org-code
+                  org-verbatim
+                  org-tag
+                  org-meta-line
+                  org-checkbox
+                  org-property-value))
+    (when (facep face)
+      (set-face-attribute face nil :inherit 'fixed-pitch))))
 
 (use-package adoc-mode)
 (use-package ghostel
