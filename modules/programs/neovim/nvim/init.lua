@@ -47,8 +47,7 @@ vim.lsp.enable({ 'clojure', 'elixir', 'haskell', 'lua', 'nix', 'ocaml', 'typescr
 -- PACKAGES
 vim.pack.add({
     -- Color Schemes
-    { src = 'https://github.com/sainnhe/gruvbox-material', tag = 'v1.2.5' },
-    { src = 'https://github.com/neanias/everforest-nvim',  name = "everforest" },
+    { src = 'https://github.com/sainnhe/gruvbox-material',        tag = 'v1.2.5' },
     'https://github.com/rebelot/kanagawa.nvim',
 
     { src = 'https://github.com/stevearc/conform.nvim',           version = 'v9.0.0', },
@@ -63,15 +62,15 @@ vim.pack.add({
     { src = 'https://github.com/rust-lang/rust.vim',              version = 'master' },
 })
 
-vim.g["conjure#filetypes"] = { "clojure" }
+vim.g["conjure#filetypes"] = { "clojure", "fennel" }
 
 -- COLORSCHEME
 vim.o.background = "dark"
--- vim.cmd("colorscheme gruvbox-material")
-require("everforest").setup({
-    background = "hard"
-})
-vim.cmd("colorscheme everforest")
+vim.cmd("colorscheme gruvbox-material")
+-- require("everforest").setup({
+--     background = "hard"
+-- })
+-- vim.cmd("colorscheme everforest")
 
 local function toggle_background()
     if vim.o.background == "dark" then
