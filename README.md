@@ -34,7 +34,7 @@ more well thought out configurations like this [this
 one](https://github.com/kenranunderscore/dotfiles)), but it gets the
 job done.
 
-Modules can be included in the respecfive home configurations via an
+Modules can be included in the respective home configurations via an
 enable option (and possible more).  If, for example, you want your
 host to use the configured [kitty terminal
 emulator](https://sw.kovidgoyal.net/kitty/), just enable it in the
