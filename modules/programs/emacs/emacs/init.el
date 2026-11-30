@@ -168,6 +168,9 @@ disables all other enabled themes."
   :ensure t
   :init (doom-modeline-mode 1))
 
+(use-package solaire-mode
+  :init (solaire-global-mode +1))
+
 (use-package vertico
   :init (vertico-mode)
   :config
@@ -358,7 +361,9 @@ the separator."
          ("C-c o f" . neshtea/open-tasks-file)
          ("C-c o n" . neshtea/open-notes-file)
          ("C-c o c" . org-capture))
-  :hook (org-mode . org-indent-mode)
+  :hook (org-mode . (lambda ()
+                      (org-indent-mode)
+                      (org-modern-mode)))
   :config
   (setq org-agenda-files '("~/org"))
   (setq org-capture-templates
@@ -396,6 +401,8 @@ the separator."
                   org-property-value))
     (when (facep face)
       (set-face-attribute face nil :inherit 'fixed-pitch))))
+
+(use-package org-modern)
 
 (use-package adoc-mode)
 (use-package ghostel
