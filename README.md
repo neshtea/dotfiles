@@ -11,6 +11,7 @@ It manages the configuration for multiple hosts:
 
 - [wayfarer](./hosts/wayfarer): My work MacBook Pro, running macOS.
 - [oxomoco](./hosts/oxomoco): My personal laptop, running NixOS.
+- [hetzer-lab](./hosts/hetzner-lab): My vserver on hetzner, running NixOS.
 
 # Home Configuration
 
